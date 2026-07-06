@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>西游卡牌 - 收集你的西游群雄</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-pattern"></div>
+    
+    <div class="app-container">
+        <header class="top-bar">
+            <div class="logo">
+                <span class="logo-icon">⛩️</span>
+                <h1 class="logo-text">西游卡牌</h1>
+            </div>
+            <div class="coins-display">
+                <span class="coin-icon">💰</span>
+                <span id="coins" class="coins-amount">1000</span>
+                <span class="coins-label">金币</span>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-page="collection">
+                <span class="nav-icon">📖</span>
+                <span>卡牌图鉴</span>
+            </button>
+            <button class="nav-tab" data-page="pack-shop">
+                <span class="nav-icon">🎁</span>
+                <span>卡包商店</span>
+            </button>
+            <button class="nav-tab" data-page="card-shop">
+                <span class="nav-icon">🏪</span>
+                <span>卡牌商店</span>
+            </button>
+            <button class="nav-tab" data-page="my-cards">
+                <span class="nav-icon">🎒</span>
+                <span>我的卡牌</span>
+            </button>
+        </nav>
+
+        <main class="main-content">
+            <section id="page-collection" class="page active">
+                <div class="page-header">
+                    <h2 class="page-title">📖 卡牌图鉴</h2>
+                    <div class="collection-progress">
+                        <span>收集进度：</span>
+                        <span id="collection-count">0</span>
+                        <span>/</span>
+                        <span id="collection-total">0</span>
+                        <span class="progress-percent">(<span id="collection-percent">0</span>%)</span>
+                    </div>
+                </div>
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-rarity="all">全部</button>
+                    <button class="filter-btn" data-rarity="legendary">传说</button>
+                    <button class="filter-btn" data-rarity="epic">史诗</button>
+                    <button class="filter-btn" data-rarity="rare">稀有</button>
+                    <button class="filter-btn" data-rarity="common">普通</button>
+                </div>
+                <div id="collection-grid" class="card-grid"></div>
+            </section>
+
+            <section id="page-pack-shop" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">🎁 卡包商店</h2>
+                </div>
+                <div id="pack-list" class="pack-list"></div>
+            </section>
+
+            <section id="page-card-shop" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">🏪 卡牌商店</h2>
+                    <p class="page-desc">直接购买你心仪的西游角色</p>
+                </div>
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-rarity="all">全部</button>
+                    <button class="filter-btn" data-rarity="legendary">传说</button>
+                    <button class="filter-btn" data-rarity="epic">史诗</button>
+                    <button class="filter-btn" data-rarity="rare">稀有</button>
+                    <button class="filter-btn" data-rarity="common">普通</button>
+                </div>
+                <div id="shop-grid" class="card-grid"></div>
+            </section>
+
+            <section id="page-my-cards" class="page">
+                <div class="page-header">
+                    <h2 class="page-title">🎒 我的卡牌</h2>
+                    <button id="sell-mode-btn" class="sell-mode-btn">
+                        <span>💰 出售模式</span>
+                    </button>
+                </div>
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-rarity="all">全部</button>
+                    <button class="filter-btn" data-rarity="legendary">传说</button>
+                    <button class="filter-btn" data-rarity="epic">史诗</button>
+                    <button class="filter-btn" data-rarity="rare">稀有</button>
+                    <button class="filter-btn" data-rarity="common">普通</button>
+                </div>
+                <div id="my-cards-grid" class="card-grid"></div>
+                <div id="my-cards-empty" class="empty-state">
+                    <span class="empty-icon">📭</span>
+                    <p>你还没有卡牌，快去抽卡吧！</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="gacha-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content gacha-content">
+            <h2 class="gacha-title">✨ 开启卡包 ✨</h2>
+            <div id="gacha-cards" class="gacha-cards"></div>
+            <button id="gacha-close-btn" class="gold-btn">
+                <span>确认收下</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="card-detail-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content card-detail-content">
+            <button class="modal-close-btn" data-modal="card-detail-modal">✕</button>
+            <div id="card-detail-body"></div>
+        </div>
+    </div>
+
+    <div id="confirm-modal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content confirm-content">
+            <p id="confirm-message" class="confirm-message"></p>
+            <div class="confirm-buttons">
+                <button id="confirm-cancel" class="cancel-btn">取消</button>
+                <button id="confirm-ok" class="gold-btn">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="game.js"></script>
+</body>
+</html>
